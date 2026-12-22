@@ -6,21 +6,19 @@
 
 Computer Science & Artificial Intelligence · IGDTUW · 2023–2027
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adharika-mahajan-465330290/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-24292f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://adharika4.github.io/Portfolio/)
-[![GitHub](https://img.shields.io/badge/GitHub-adharika4-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/adharika4)
+[LinkedIn](https://www.linkedin.com/in/adharika-mahajan-465330290/) · [Portfolio](https://adharika4.github.io/Portfolio/) · [GitHub](https://github.com/adharika4)
 
 </div>
 
 ---
 
-## Profile
+## 👋 Profile
 
 I'm a Computer Science undergraduate specialising in Artificial Intelligence at **Indira Gandhi Delhi Technical University for Women (IGDTUW)**, with a **9.5 CGPA**.
 
 My interests span software engineering, applied machine learning, full-stack product development, and AI-powered engineering workflows. I enjoy translating complex problems into practical applications and building across the stack—from interfaces and APIs to data and model workflows.
 
-## Experience
+## 💼 Experience
 
 **Product Engineering Intern — Adobe**  
 *May 2026 – July 2026*
@@ -40,7 +38,7 @@ My interests span software engineering, applied machine learning, full-stack pro
 
 - Worked on SAHAS, applying data preprocessing, feature engineering, and machine learning to socioeconomic and crime-related datasets.
 
-## Technical Skills
+## 🛠️ Technical Skills
 
 **Languages**
 
@@ -76,9 +74,9 @@ My interests span software engineering, applied machine learning, full-stack pro
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
 ![GitHub Copilot](https://img.shields.io/badge/GitHub_Copilot-000000?style=flat-square&logo=githubcopilot&logoColor=white)
 
-## Selected Projects
+## 🚀 Selected Projects
 
-### SafeDrive — Real-Time Driver Drowsiness Detection
+### 🚗 SafeDrive — Real-Time Driver Drowsiness Detection
 
 A driver-monitoring application combining camera-frame processing, a MobileNetV2 classifier, Flask REST APIs, and a Next.js interface with audio alerts.
 
@@ -86,7 +84,7 @@ A driver-monitoring application combining camera-frame processing, a MobileNetV2
 
 > **Repository status:** The linked repository currently contains the project overview only. Application source files, backend code, trained model files, and a runnable demo have not been uploaded there yet.
 
-### DarshanMitr — Smart Pilgrimage Management
+### 🛕 DarshanMitr — Smart Pilgrimage Management
 
 A web application for pilgrimage support, exploring crowd awareness, virtual queues, devotee guidance, accessibility, and emergency assistance.
 
@@ -94,13 +92,13 @@ A web application for pilgrimage support, exploring crowd awareness, virtual que
 
 *The repository contains a frontend prototype; live crowd feeds, queue integrations, and emergency-service integrations are not connected production services.*
 
-### SAHAS — Human Trafficking Prediction & Prevention
+### 🤝 SAHAS — Human Trafficking Prediction & Prevention
 
 A machine-learning research project exploring demographic, socioeconomic, and crime-related datasets to study human-trafficking patterns in India.
 
 [Source code](https://github.com/adharika4/SAHAS) · [Trafficking dataset](https://github.com/adharika4/SAHAS/blob/main/trafficking_2014-2018.csv) · [Crime dataset](https://github.com/adharika4/SAHAS/blob/main/crime_against_women_2011_-_2021.csv)
 
-## Research Publication
+## 📚 Research Publication
 
 **“Sahas”—A Novel Approach for Predicting and Preventing Human Trafficking in India**
 
