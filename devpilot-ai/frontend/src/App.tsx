@@ -1,0 +1,25 @@
+import { useState } from "react";
+
+type Report = { analysis_id:string; repository:string; summary:string; assumptions:string[]; relevant_files:{path:string;reason:string;confidence:string}[]; implementation_steps:string[]; risks:string[]; acceptance_criteria:string[]; test_plan:string[]; critic_feedback:string[]; validation_status:string; mode:string };
+const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+export default function App(){
+ const [repo,setRepo]=useState("https://github.com/pallets/flask");
+ const [issue,setIssue]=useState("Add a configurable request timeout to the development server. Identify the relevant files, implementation steps, risks and regression tests.");
+ const [report,setReport]=useState<Report|null>(null); const [busy,setBusy]=useState(false); const [error,setError]=useState("");
+ async function analyze(){
+  setBusy(true);setError("");setReport(null);
+  try{const r=await fetch(API+"/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({repo_url:repo,issue})});
+   const data=await r.json();if(!r.ok)throw new Error(data.detail||"Analysis failed");setReport(data);
+  }catch(e){setError(e instanceof Error?e.message:"Could not reach API. Start the FastAPI backend first.");}finally{setBusy(false);}
+ }
+ function exportReport(){if(!report)return;const sections=[`# DevPilot Engineering Brief\n\nRepository: ${report.repository}\n\nIssue: ${issue}\n\n## Summary\n${report.summary}`,
+ ...[["Relevant files",report.relevant_files.map(f=>`- ${f.path} — ${f.reason}`)],["Implementation plan",report.implementation_steps.map((x,i)=>`${i+1}. ${x}`)],["Risks",report.risks.map(x=>"- "+x)],["Acceptance criteria",report.acceptance_criteria.map(x=>"- "+x)],["Test plan",report.test_plan.map(x=>"- "+x)],["Critic review",report.critic_feedback.map(x=>"- "+x)]].map(([h,items])=>`## ${h}\n${(items as string[]).join("\n")}`)].join("\n\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([sections],{type:"text/markdown"}));a.download="devpilot-engineering-brief.md";a.click();URL.revokeObjectURL(a.href);}
+ return <main><nav><div className="brand"><span className="logo">D</span> devpilot<span className="muted">.ai</span></div><span className="pill"><i/> READ-ONLY ANALYSIS</span></nav>
+ <section className="hero"><div className="eyebrow">ENGINEERING INTELLIGENCE WORKSPACE</div><h1>Understand the code.<br/><em>Plan the change.</em></h1><p>Turn a software issue into a repository-grounded engineering plan, with relevant files, risks and tests — reviewed before anyone changes code.</p></section>
+ <section className="workspace"><div className="panel"><div className="panelhead"><div><span className="step">01</span><h2>Connect a repository</h2></div><span className="hint">PUBLIC GITHUB OR LOCAL PATH</span></div><label>Repository URL or local directory</label><input value={repo} onChange={e=>setRepo(e.target.value)} placeholder="https://github.com/owner/repo"/><label>What needs to change?</label><textarea rows={5} value={issue} onChange={e=>setIssue(e.target.value)}/><button disabled={busy||issue.trim().length<12||!repo.trim()} onClick={analyze}>{busy?"Analysing repository…":"Generate engineering plan"} <span>↗</span></button>{error&&<div className="error">{error}</div>}<div className="footnote">No code is executed, modified or pushed. Repository contents are treated as untrusted input.</div></div>
+ <aside className="side"><div className="sideicon">⌘</div><h3>From issue to implementation clarity</h3><ul><li>Repository file discovery</li><li>Architect-led implementation plan</li><li>Critic review for gaps and risks</li><li>Test strategy and acceptance criteria</li><li>Human review before action</li></ul><div className="sidebottom">BUILT FOR ENGINEERING TEAMS<br/><b>Context · Reliability · Control</b></div></aside></section>
+ {report&&<section className="results"><div className="resulthead"><div><div className="eyebrow">ANALYSIS COMPLETE · {report.mode.toUpperCase()}</div><h2>{report.repository}</h2><p>{report.validation_status}</p></div><button className="secondary" onClick={exportReport}>↓ Export brief</button></div><div className="summary"><span>EXECUTIVE SUMMARY</span><p>{report.summary}</p></div><div className="resultgrid"><Card title="Relevant files">{report.relevant_files.map(f=><article className="file" key={f.path}><b>{f.path}</b><small>{f.reason}</small></article>)}</Card><Card title="Implementation plan"><ol>{report.implementation_steps.map(x=><li key={x}>{x}</li>)}</ol></Card><Card title="Risks & assumptions"><ul>{[...report.risks,...report.assumptions].map(x=><li key={x}>{x}</li>)}</ul></Card><Card title="Validation & tests"><ul>{[...report.acceptance_criteria,...report.test_plan,...report.critic_feedback].map(x=><li key={x}>{x}</li>)}</ul></Card></div></section>}
+ <footer>DEVPILOT AI <span>Human-reviewed engineering plans · No automatic code execution</span></footer></main>
+}
+function Card({title,children}:{title:string;children:React.ReactNode}){return <div className="resultcard"><h3>{title}</h3>{children}</div>}
