@@ -76,15 +76,6 @@ My interests span software engineering, applied machine learning, full-stack pro
 
 ## 🚀 Selected Projects
 
-### 🧭 DevPilot AI — Repository-Aware Engineering Assistant
-
-A read-only engineering assistant that scans a codebase, ranks relevant files for a reported issue, creates a structured implementation plan, reviews risks, and suggests regression tests. Includes a React + TypeScript dashboard, FastAPI backend, deterministic planning, and optional OpenAI-compatible LLM enhancement.
-
-[Project documentation & source code](https://github.com/adharika4/adharika4/tree/main/devpilot-ai)
-
-*No code is executed, modified, or pushed by the tool; generated plans require human review.*
-
-
 ### 🚗 SafeDrive — Real-Time Driver Drowsiness Detection
 
 A driver-monitoring application combining camera-frame processing, a MobileNetV2 classifier, Flask REST APIs, and a Next.js interface with audio alerts.
