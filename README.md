@@ -92,6 +92,16 @@ A web application for pilgrimage support, exploring crowd awareness, virtual que
 
 *The repository contains a frontend prototype; live crowd feeds, queue integrations, and emergency-service integrations are not connected production services.*
 
+### 🧠 Unsaid AI — Mental Wellness Companion
+
+A privacy-conscious mental wellness companion concept designed for supportive conversations, journaling, and self-reflection. The project explores offline-first AI experiences using browser-based inference technologies.
+
+**Tech:** React · Vite · Tailwind CSS · RunAnywhere Web SDK · Llama.cpp / ONNX
+
+[Live demo](https://v0-unsaid-ai-mental-health-companion.vercel.app/) · [Source code](https://github.com/adharika4/Unsaid_AI)
+
+*Designed as a wellness support tool, not a substitute for professional mental-health care.*
+
 ### 🤝 SAHAS — Human Trafficking Prediction & Prevention
 
 A machine-learning research project exploring demographic, socioeconomic, and crime-related datasets to study human-trafficking patterns in India.
